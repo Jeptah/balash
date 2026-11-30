@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Balash icon contrast</title>
+  <style>
+    body { font: 13px/1.4 system-ui; margin: 16px; background: #fff; color: #222; }
+    table { border-collapse: collapse; }
+    td, th { padding: 3px 8px; border-bottom: 1px solid #ddd; text-align: left; }
+    .sw { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 6px; }
+    .sw svg { width: 88%; height: 88%; }
+    .bad { color: #c00; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Icon vs row background</h1>
+  <p>"Blend" = share of the icon's painted area within ΔE 18 of the cell background. "Edge" = share of the icon's outline pixels within ΔE 18 (the silhouette disappears when this is high).</p>
+  <table id="t"><tr><th>mode</th><th>item</th><th></th><th>blend %</th><th>edge %</th></tr></table>
+  <script type="module">
+    import { THEMES } from './js/themes.js';
+    const { ICONS } = await import(`./js/icons.js?v=${Date.now()}`); // always measure the current file
+
+    // Must match css/style.css row tints
+    const MODES = { light: { s: 62, l: 92 }, dark: { s: 22, l: 30 } };
+    const params = new URLSearchParams(location.search);
+    if (params.has('ls')) MODES.light = { s: +params.get('ls'), l: +params.get('ll') };
+    if (params.has('ds')) MODES.dark = { s: +params.get('ds'), l: +params.get('dl') };
+
+    const hsl2rgb = (h, s, l) => {
+      s /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+      const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return [f(0) * 255, f(8) * 255, f(4) * 255];
+    };
+    const lab = ([r, g, b]) => {
+      const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+      const R = lin(r), G = lin(g), B = lin(b);
+      let x = (R * 0.4124 + G * 0.3576 + B * 0.1805) / 0.95047, y = R * 0.2126 + G * 0.7152 + B * 0.0722, z = (R * 0.0193 + G * 0.1192 + B * 0.9505) / 1.08883;
+      const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+      x = f(x); y = f(y); z = f(z);
+      return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+    };
+    const dE = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+    async function raster(body, size = 96) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${size}" height="${size}">${body}</svg>`;
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      await img.decode();
+      const c = new OffscreenCanvas(size, size), ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      return ctx.getImageData(0, 0, size, size);
+    }
+
+    const rows = [];
+    for (const [mode, t] of Object.entries(MODES)) {
+      for (const cat of THEMES.everyday.categories) {
+        const bgRgb = hsl2rgb(cat.hue, t.s, t.l), bg = lab(bgRgb);
+        for (const it of cat.items) {
+          const d = await raster(ICONS[it.icon]);
+          const W = d.width, px = d.data;
+          let painted = 0, close = 0, edge = 0, edgeClose = 0;
+          const alpha = (x, y) => (x < 0 || y < 0 || x >= W || y >= W ? 0 : px[(y * W + x) * 4 + 3]);
+          for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
+            const i = (y * W + x) * 4;
+            if (px[i + 3] < 200) continue;
+            painted++;
+            const near = dE(lab([px[i], px[i + 1], px[i + 2]]), bg) < 18;
+            if (near) close++;
+            if (alpha(x - 1, y) < 100 || alpha(x + 1, y) < 100 || alpha(x, y - 1) < 100 || alpha(x, y + 1) < 100) {
+              edge++; if (near) edgeClose++;
+            }
+          }
+          rows.push({ mode, cat: cat.name, n: it.n, icon: it.icon, hue: cat.hue, t, blend: 100 * close / painted, edgePct: 100 * edgeClose / edge });
+        }
+      }
+    }
+    rows.sort((a, b) => b.edgePct + b.blend - (a.edgePct + a.blend));
+    const tbl = document.getElementById('t');
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      const bad = r.edgePct > 25 || r.blend > 30;
+      tr.innerHTML = `<td>${r.mode}</td><td>${r.cat} / ${r.n}</td>
+        <td><div class="sw" style="background:hsl(${r.hue} ${r.t.s}% ${r.t.l}%)"><svg viewBox="0 0 48 48">${ICONS[r.icon]}</svg></div></td>
+        <td class="${r.blend > 30 ? 'bad' : ''}">${r.blend.toFixed(0)}</td><td class="${r.edgePct > 25 ? 'bad' : ''}">${r.edgePct.toFixed(0)}</td>`;
+      tbl.appendChild(tr);
+    }
+    window.__rows = rows.map(({ mode, cat, n, blend, edgePct }) => ({ mode, item: `${cat}/${n}`, blend: Math.round(blend), edge: Math.round(edgePct) }));
+  </script>
+</body>
+</html>

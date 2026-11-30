@@ -2,14 +2,14 @@
 // Rule of thumb: within a row each item has its own dominant color AND silhouette,
 // so they stay tellable apart at 14px.
 
-const DARK = '#2b2b33';
+const DARK = '#1d1d23';
 const INK = '#2b2118';
 const GLASS = '#bfe6ff';
 
 const mirror = (s) => `<g transform="matrix(-1 0 0 1 48 0)">${s}</g>`;
 const both = (s) => s + mirror(s);
 const circle = (cx, cy, r, fill, extra = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra}/>`;
-const wheel = (cx, cy, r) => circle(cx, cy, r, DARK) + circle(cx, cy, r * 0.42, '#c9ced8');
+const wheel = (cx, cy, r) => circle(cx, cy, r, DARK, 'stroke="#8a93a3" stroke-width="1.2"') + circle(cx, cy, r * 0.42, '#c9ced8');
 const ring = (cx, cy, R, r, fill) =>
   `<path fill-rule="evenodd" fill="${fill}" d="M${cx - R} ${cy}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0zM${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z"/>`;
 
@@ -61,12 +61,12 @@ const people = {
     bust('#a8743f') +
     `<path d="M19 33l5 7 5-7z" fill="#f4f1ea"/>` +
     head('#f0bf92') +
-    both(`<path d="M13.2 17c-2.5 2-2.8 7-.5 9.5l2.3-1v-7z" fill="#e4e4ea"/>`) +
+    both(`<path d="M13.2 17c-2.5 2-2.8 7-.5 9.5l2.3-1v-7z" fill="#b9bcc6"/>`) +
     circle(20, 20.5, 3.4, 'none', `stroke="${DARK}" stroke-width="1.6"`) +
     circle(28, 20.5, 3.4, 'none', `stroke="${DARK}" stroke-width="1.6"`) +
     `<path d="M23.4 20.5h1.2" stroke="${DARK}" stroke-width="1.6"/>` +
     eyes(20.5) +
-    `<path d="M18 26.5c2-2 4-2.2 6-1 2-1.2 4-1 6 1-2 1.6-4 1.6-6 .4-2 1.2-4 1.2-6-.4z" fill="#e4e4ea"/>`,
+    `<path d="M18 26.5c2-2 4-2.2 6-1 2-1.2 4-1 6 1-2 1.6-4 1.6-6 .4-2 1.2-4 1.2-6-.4z" fill="#b9bcc6"/>`,
   grandma:
     circle(24, 8.5, 5, '#b9b9c6') +
     bust('#2fb3a6') +
@@ -78,7 +78,7 @@ const people = {
     bust('#f08a24') +
     `<path d="M10 37l6-4 3 6-5 3z" fill="#c96a10"/>` +
     head('#e8b080') +
-    `<path d="M13 20c0 11 5 17 11 17s11-6 11-17c-2 3-5 4.5-11 4.5S15 23 13 20z" fill="#6b3f22"/>` +
+    `<path d="M13 20c0 11 5 17 11 17s11-6 11-17c-2 3-5 4.5-11 4.5S15 23 13 20z" fill="#8a5530"/>` +
     `<path d="M20 27.5q4 2 8 0" stroke="#e8b080" stroke-width="1.6" fill="none" stroke-linecap="round"/>` +
     `<path d="M12.5 18.5a11.5 11 0 0 1 23 0z" fill="#2f4a8a"/>` +
     `<rect x="12" y="15.5" width="24" height="4.5" rx="2.2" fill="#24396b"/>` +
@@ -99,8 +99,8 @@ const vehicles = {
     `<rect x="3" y="26" width="42" height="2.5" fill="#c98f00"/>` +
     wheel(12, 36, 5) + wheel(36, 36, 5),
   bicycle:
-    circle(12, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
-    circle(36, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
+    circle(12, 32, 8.5, 'none', 'stroke="#8a93a3" stroke-width="5"') + circle(12, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
+    circle(36, 32, 8.5, 'none', 'stroke="#8a93a3" stroke-width="5"') + circle(36, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
     `<path d="M12 32L20 17.5L25 32ZM20 17.5H32L25 32M32 17.5L36 32" stroke="#2e9d5a" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>` +
     `<path d="M20 17.5l-1-4M15.5 13h6M32 17.5l-1.5-6h5" stroke="${DARK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   motorbike:
@@ -135,7 +135,7 @@ const vehicles = {
 const jobs = {
   doctor:
     `<path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" stroke="#8a93a3" stroke-width="3" fill="none"/>` +
-    `<rect x="6" y="15" width="36" height="26" rx="5" fill="#fff" stroke="#c9ced8" stroke-width="2"/>` +
+    `<rect x="6" y="15" width="36" height="26" rx="5" fill="#fff" stroke="#7f8a99" stroke-width="2.4"/>` +
     `<path d="M21 19.5h6v5.5h5.5v6H27v5.5h-6V31h-5.5v-6H21z" fill="#e5483b"/>`,
   mechanic:
     `<g transform="rotate(45 24 24)"><rect x="20.5" y="16" width="7" height="27" rx="3.5" fill="#7f8a99"/>` +
@@ -176,7 +176,7 @@ const jobs = {
 const homes = {
   house:
     `<rect x="30" y="9" width="4.5" height="9" fill="#8a5a32"/>` +
-    `<rect x="10.5" y="22" width="27" height="21" fill="#f6e7c8"/>` +
+    `<rect x="10.5" y="22" width="27" height="21" fill="#f6e7c8" stroke="#b08850" stroke-width="1.8"/>` +
     `<path d="M5 24.5L24 7.5l19 17z" fill="#e5483b"/>` +
     `<rect x="20.5" y="30" width="7" height="13" rx="1" fill="#8a5a32"/>` +
     `<rect x="13" y="28" width="5.5" height="5.5" fill="#7cc6f0"/><rect x="29.5" y="28" width="5.5" height="5.5" fill="#7cc6f0"/>`,
@@ -236,7 +236,7 @@ const food = {
     `<rect x="6" y="27" width="36" height="7" rx="3.5" fill="#6b3f22"/>` +
     `<path d="M7 35h34v2.5a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z" fill="#e3a04a"/>`,
   sushi:
-    `<rect x="7" y="24" width="34" height="14" rx="7" fill="#fbfbf5" stroke="#d8d8cc" stroke-width="1.5"/>` +
+    `<rect x="7" y="24" width="34" height="14" rx="7" fill="#fbfbf5" stroke="#a8a294" stroke-width="1.8"/>` +
     `<path d="M5 24.5c0-5.5 6.5-10 19-10s19 4.5 19 10c0 3-4.5 3.5-19 3.5S5 27.5 5 24.5z" fill="#f78a4a"/>` +
     `<path d="M13 17.5l3.5 8.5M21.5 15.2l2 11M30 15.8l1 10M37 18.5l-1 8" stroke="#ffd2b5" stroke-width="1.8" stroke-linecap="round"/>` +
     `<rect x="20" y="14" width="8" height="24" fill="#24332b"/>`,
@@ -278,7 +278,7 @@ const pets = {
     `<ellipse cx="24" cy="27" rx="14.5" ry="13" fill="#8a93a3"/>` +
     both(`<ellipse cx="18.5" cy="25" rx="2.4" ry="3" fill="#9bd14a"/><ellipse cx="18.5" cy="25" rx=".9" ry="2.3" fill="${INK}"/>`) +
     `<path d="M22.3 30h3.4L24 32.2z" fill="#f07ab0"/>` +
-    both(`<path d="M4 29l9 1.5M4.5 34l9-1.5" stroke="#e4e6ea" stroke-width="1.2" stroke-linecap="round"/>`),
+    both(`<path d="M4 29l9 1.5M4.5 34l9-1.5" stroke="#5f6878" stroke-width="1.2" stroke-linecap="round"/>`),
   rabbit:
     both(`<ellipse cx="18" cy="12" rx="4.5" ry="10.5" fill="#f4f4f4" stroke="#c9ccd6" stroke-width="1.5"/><ellipse cx="18" cy="12.5" rx="2.2" ry="7" fill="#f7a8c8"/>`) +
     `<circle cx="24" cy="31" r="12.5" fill="#f4f4f4" stroke="#c9ccd6" stroke-width="1.5"/>` +
@@ -325,8 +325,8 @@ const pets = {
 // ---------- drinks ----------
 const drinks = {
   coffee:
-    `<path d="M17 13c-2.5-3 2.5-4.5 0-8.5M24 13c-2.5-3 2.5-4.5 0-8.5" stroke="#a8b0bd" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
-    `<ellipse cx="22" cy="41" rx="18" ry="3.5" fill="#c9ced8"/>` +
+    `<path d="M17 13c-2.5-3 2.5-4.5 0-8.5M24 13c-2.5-3 2.5-4.5 0-8.5" stroke="#7f8a99" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
+    `<ellipse cx="22" cy="41" rx="18" ry="3.5" fill="#8a93a3"/>` +
     `<path d="M34 21h3a5.5 5.5 0 0 1 0 11h-3" stroke="#a63e2b" stroke-width="3.5" fill="none"/>` +
     `<path d="M8 17h28v11a11 11 0 0 1-11 11h-6A11 11 0 0 1 8 28z" fill="#c8553d"/>` +
     `<ellipse cx="22" cy="17" rx="14" ry="3.5" fill="#4a2c18"/>`,
@@ -344,28 +344,28 @@ const drinks = {
     `<path d="M24 27c-2 3-3 4.5-3 5.5a3 3 0 0 0 6 0c0-1-1-2.5-3-5.5z" fill="#fff"/>`,
   juice:
     `<path d="M21 3l3.5 21" stroke="#e5483b" stroke-width="2.6" stroke-linecap="round"/>` +
-    `<path d="M11 10h24l-3 33H14z" fill="#e8f3fb" stroke="#bcd3e6" stroke-width="1.5" stroke-linejoin="round"/>` +
+    `<path d="M11 10h24l-3 33H14z" fill="#e8f3fb" stroke="#6f8aa6" stroke-width="2" stroke-linejoin="round"/>` +
     `<path d="M12.3 18h21.4l-2.3 24H14.6z" fill="#f59a23"/>` +
     circle(35, 11, 6.5, '#f59a23') + circle(35, 11, 4.5, '#ffc25a') +
     `<path d="M35 6.5v9M30.5 11h9M31.8 7.8l6.4 6.4M38.2 7.8l-6.4 6.4" stroke="#f59a23" stroke-width=".9"/>`,
   beer:
-    `<path d="M32 19h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-4" stroke="#c9d6e3" stroke-width="3.6" fill="none"/>` +
+    `<path d="M32 19h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-4" stroke="#7f8a99" stroke-width="3.6" fill="none"/>` +
     `<rect x="9" y="15" width="23" height="28" rx="3" fill="#f4b400"/>` +
     `<path d="M15 21v17M20.5 21v17M26 21v17" stroke="#ffd65a" stroke-width="2.2" stroke-linecap="round"/>` +
-    `<path d="M8 17.5c-.5-4 2.5-6.5 6-5.5 1-3 5-4 7.5-2 2-2.5 6.5-2.5 8.5 1 3.5-.5 4.5 3 3 6.5H8z" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>`,
+    `<path d="M8 17.5c-.5-4 2.5-6.5 6-5.5 1-3 5-4 7.5-2 2-2.5 6.5-2.5 8.5 1 3.5-.5 4.5 3 3 6.5H8z" fill="#fff" stroke="#a8a294" stroke-width="1.4"/>`,
   wine:
-    `<path d="M24 25v14" stroke="#bcd3e6" stroke-width="2.6"/>` +
-    `<ellipse cx="24" cy="41" rx="9" ry="2.8" fill="#bcd3e6"/>` +
-    `<path d="M12.5 5h23c0 13-4.5 20-11.5 20S12.5 18 12.5 5z" fill="#e8f3fb" stroke="#bcd3e6" stroke-width="1.5"/>` +
+    `<path d="M24 25v14" stroke="#6f8aa6" stroke-width="2.6"/>` +
+    `<ellipse cx="24" cy="41" rx="9" ry="2.8" fill="#6f8aa6"/>` +
+    `<path d="M12.5 5h23c0 13-4.5 20-11.5 20S12.5 18 12.5 5z" fill="#e8f3fb" stroke="#6f8aa6" stroke-width="2"/>` +
     `<path d="M13.4 12h21.2c-1 7.5-4.5 11.5-10.6 11.5S14.4 19.5 13.4 12z" fill="#8e1f3a"/>`,
   soda:
     `<rect x="13" y="7" width="22" height="36" rx="4.5" fill="#e5483b"/>` +
-    `<rect x="14" y="6" width="20" height="4.5" rx="2" fill="#c9ced8"/><rect x="14" y="40" width="20" height="4" rx="2" fill="#c9ced8"/>` +
+    `<rect x="14" y="6" width="20" height="4.5" rx="2" fill="#7f8a99"/><rect x="14" y="40" width="20" height="4" rx="2" fill="#7f8a99"/>` +
     `<path d="M13 26c4-4.5 9 4 13 0s7-3 9-1v5.5c-2-2-5-3-9 1s-9-4.5-13 0z" fill="#fff"/>`,
   bubbletea:
     `<path d="M28 1.5L24.5 28" stroke="#2fb3a6" stroke-width="3.6" stroke-linecap="round"/>` +
     `<path d="M11.5 15h25l-3.2 29H14.7z" fill="#b48ee0"/>` +
-    `<path d="M9.5 13a14.5 5 0 0 1 29 0v2.5h-29z" fill="#ece4f7"/>` +
+    `<path d="M9.5 13a14.5 5 0 0 1 29 0v2.5h-29z" fill="#ece4f7" stroke="#7b4bd1" stroke-width="1.4"/>` +
     [[17, 39], [21.5, 40.5], [26, 39.5], [30.5, 40.5], [19, 35.5], [24, 36], [28.5, 35.5]].map(([x, y]) => circle(x, y, 2, '#3b2a3f')).join(''),
 };
 

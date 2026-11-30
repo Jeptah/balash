@@ -12,7 +12,7 @@ ES modules need a web server (opening `index.html` from disk won't work):
 python -m http.server 5173
 ```
 
-Then open http://localhost:5173. Generator self-tests: http://localhost:5173/tests.html · Icon gallery: http://localhost:5173/icons.html
+Then open http://localhost:5173. Generator self-tests: http://localhost:5173/tests.html · Icon gallery: http://localhost:5173/icons.html · Icon/background contrast check: http://localhost:5173/contrast.html
 
 ## Layout
 
