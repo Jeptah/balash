@@ -99,8 +99,8 @@ const vehicles = {
     `<rect x="3" y="26" width="42" height="2.5" fill="#c98f00"/>` +
     wheel(12, 36, 5) + wheel(36, 36, 5),
   bicycle:
-    circle(12, 32, 8.5, 'none', 'stroke="#8a93a3" stroke-width="5"') + circle(12, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
-    circle(36, 32, 8.5, 'none', 'stroke="#8a93a3" stroke-width="5"') + circle(36, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
+    circle(12, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
+    circle(36, 32, 8.5, 'none', `stroke="${DARK}" stroke-width="3.2"`) +
     `<path d="M12 32L20 17.5L25 32ZM20 17.5H32L25 32M32 17.5L36 32" stroke="#2e9d5a" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>` +
     `<path d="M20 17.5l-1-4M15.5 13h6M32 17.5l-1.5-6h5" stroke="${DARK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   motorbike:
@@ -138,9 +138,11 @@ const jobs = {
     `<rect x="6" y="15" width="36" height="26" rx="5" fill="#fff" stroke="#7f8a99" stroke-width="2.4"/>` +
     `<path d="M21 19.5h6v5.5h5.5v6H27v5.5h-6V31h-5.5v-6H21z" fill="#e5483b"/>`,
   mechanic:
-    `<g transform="rotate(45 24 24)"><rect x="20.5" y="16" width="7" height="27" rx="3.5" fill="#7f8a99"/>` +
-    `<path d="M20.5 3.25A8.5 8.5 0 1 0 27.5 3.25V10H20.5Z" fill="#7f8a99"/>` +
-    `<path d="M24 22v15" stroke="#5f6878" stroke-width="2" stroke-linecap="round"/></g>`,
+    `<g transform="rotate(45 24 24)"><rect x="20.5" y="14" width="7" height="16" fill="#9db4d4"/>` +
+    `<path d="M20.5 3.25A8.5 8.5 0 1 0 27.5 3.25V10H20.5Z" fill="#9db4d4"/>` +
+    `<path d="M22.3 6.5v9" stroke="#e4ecf7" stroke-width="1.6" stroke-linecap="round"/>` +
+    `<rect x="19.5" y="26" width="9" height="18" rx="4.5" fill="#f4b400"/>` +
+    `<path d="M21.5 31h5M21.5 35h5M21.5 39h5" stroke="#c98f00" stroke-width="1.6" stroke-linecap="round"/></g>`,
   artist:
     `<path d="M24 6C12.5 6 4 13.5 4 23c0 8.5 6.5 14 12.5 14 3 0 4.5-2 4.5-4.5S22.5 28 25.5 28h5.5c7.5 0 13-4.5 13-11.5C44 11.5 35.5 6 24 6z" fill="#e3b77c"/>` +
     circle(14.5, 20, 3.4, '#e5483b') + circle(21.5, 13.5, 3.4, '#2f7de0') + circle(30.5, 13.5, 3.4, '#f4c430') + circle(36.5, 20.5, 3.4, '#2e9d5a') +
@@ -267,7 +269,7 @@ const food = {
 // ---------- pets ----------
 const pets = {
   dog:
-    both(`<path d="M10 11.5c-4.5 2-5.5 10-3.5 16.5 1.5 3 5 1.5 6-1.5l2-12c.3-2.5-2.5-4-4.5-3z" fill="#7a4a2a"/>`) +
+    both(`<path d="M10 11.5c-4.5 2-5.5 10-3.5 16.5 1.5 3 5 1.5 6-1.5l2-12c.3-2.5-2.5-4-4.5-3z" fill="#a0582a"/>`) +
     `<ellipse cx="24" cy="24.5" rx="13" ry="14" fill="#c48a52"/>` +
     `<ellipse cx="24" cy="31.5" rx="7.5" ry="6" fill="#f3dcc0"/>` +
     `<ellipse cx="24" cy="28.5" rx="3" ry="2.2" fill="${INK}"/>` +
@@ -278,7 +280,7 @@ const pets = {
     `<ellipse cx="24" cy="27" rx="14.5" ry="13" fill="#8a93a3"/>` +
     both(`<ellipse cx="18.5" cy="25" rx="2.4" ry="3" fill="#9bd14a"/><ellipse cx="18.5" cy="25" rx=".9" ry="2.3" fill="${INK}"/>`) +
     `<path d="M22.3 30h3.4L24 32.2z" fill="#f07ab0"/>` +
-    both(`<path d="M4 29l9 1.5M4.5 34l9-1.5" stroke="#5f6878" stroke-width="1.2" stroke-linecap="round"/>`),
+    both(`<path d="M10 29.5l7 1M10.5 34l7-1" stroke="#f1f3f6" stroke-width="1.4" stroke-linecap="round"/>`),
   rabbit:
     both(`<ellipse cx="18" cy="12" rx="4.5" ry="10.5" fill="#f4f4f4" stroke="#c9ccd6" stroke-width="1.5"/><ellipse cx="18" cy="12.5" rx="2.2" ry="7" fill="#f7a8c8"/>`) +
     `<circle cx="24" cy="31" r="12.5" fill="#f4f4f4" stroke="#c9ccd6" stroke-width="1.5"/>` +
