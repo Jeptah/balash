@@ -118,7 +118,7 @@ function fit() {
   for (let frac = 0.22; frac <= 0.52; frac += 0.04) {
     const s = settle(frac);
     const tok = fitClueTokens();
-    const score = Math.min(s, tok * 1.15);
+    const score = Math.min(s, tok);
     if (!best || score > best.score) best = { frac, score };
     if (document.body.dataset.layout === 'side') return;
   }
@@ -143,11 +143,11 @@ function fitOnce(clueFrac) {
   const H = window.innerHeight;
   const N = game.N, R = game.R;
   const phone = W < 600;
-  const pad = phone ? 10 : 18;
-  const gap = phone ? 3 : 5;
-  const label = phone ? 14 : 20;
+  const pad = phone ? 10 : 14;
+  const gap = phone ? 3 : 4;
+  const label = phone ? 14 : 18;
   const colnum = 16;
-  const cellPad = phone ? 4 : 8; // padding inside a cell, both sides together
+  const cellPad = phone ? 4 : 6; // padding inside a cell, both sides together
   const statusH = 30;
   const root = document.documentElement.style;
   root.setProperty('--pad', `${pad}px`);
@@ -176,8 +176,9 @@ function fitOnce(clueFrac) {
   const consider = (o) => { if (!best || o.s > best.s + 0.01) best = o; };
   for (const [mc, mr] of shapes) {
     if (!phone) {
-      const minPanel = W > 1300 ? 380 : 300;
-      consider({ layout: 'side', mc, mr, s: iconSize(W - 3 * pad - minPanel, availH - boardChromeH, mc, mr) });
+      // Side by side: toolbar and status live in the clue panel, the board gets the full height.
+      const minPanel = W > 1300 ? 400 : 320;
+      consider({ layout: 'side', mc, mr, s: iconSize(W - 3 * pad - minPanel, availH, mc, mr) });
     }
     const minClue = Math.max(120, availH * clueFrac);
     consider({ layout: 'stack', mc, mr, s: iconSize(W - 2 * pad, availH - boardChromeH - minClue - pad, mc, mr) });
@@ -193,11 +194,26 @@ function fitOnce(clueFrac) {
   els.board.style.setProperty('--mc', best.mc);
   els.board.style.setProperty('--mr', best.mr);
   document.body.dataset.layout = best.layout;
+  placeChrome(best.layout);
 
   const boardBlockH = boardChromeH + colnum + R * ch + gap * R;
   const panelH = best.layout === 'side' ? availH : Math.max(120, availH - boardBlockH - pad);
   els.cluesPanel.style.height = `${Math.floor(panelH)}px`;
   return `${best.layout}|${s}|${best.mc}|${Math.round(els.header.getBoundingClientRect().height)}|${Math.round(els.toolbar.getBoundingClientRect().height)}`;
+}
+
+// Toolbar + status sit above/below the board on narrow screens, and at the top
+// of the clue panel when the board is beside the clues (so the board gets all the height).
+function placeChrome(layout) {
+  const boardWrap = els.board.parentElement;
+  if (layout === 'side') {
+    if (els.toolbar.parentElement !== els.cluesPanel) {
+      els.cluesPanel.prepend(els.toolbar, els.status);
+    }
+  } else if (els.toolbar.parentElement !== boardWrap) {
+    boardWrap.prepend(els.toolbar);
+    boardWrap.append(els.status);
+  }
 }
 
 function fitClueTokens() {

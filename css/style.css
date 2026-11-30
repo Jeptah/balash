@@ -55,12 +55,13 @@ svg.ui { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wid
 
 /* ---------- header ---------- */
 .top {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
-  padding: 10px var(--pad);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px;
+  padding: 7px var(--pad);
 }
 .brand { display: flex; align-items: center; gap: 8px; }
-.logo { width: 28px; height: 28px; }
-.brand h1 { font-family: Fraunces, Georgia, serif; font-size: 26px; letter-spacing: -0.01em; line-height: 1; }
+.logo { width: 24px; height: 24px; }
+.brand h1 { font-family: Fraunces, Georgia, serif; font-size: 23px; letter-spacing: -0.01em; line-height: 1; }
+.top .btn { padding: 5px 11px; }
 .he { font-family: Fraunces, Georgia, serif; color: var(--accent); font-size: 17px; }
 .case { display: flex; gap: 12px; align-items: baseline; color: var(--muted); flex: 1; flex-wrap: wrap; font-size: 14px; }
 .case strong { color: var(--ink); font-weight: 600; }
@@ -189,6 +190,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
   padding: 12px 14px; box-shadow: var(--shadow);
   min-height: 0;
+}
+/* side layout: toolbar + status at the top of the clue panel */
+.clues > .toolbar { margin-bottom: 2px; }
+.clues > .status {
+  height: 26px; padding: 4px 0 0; margin-bottom: 6px; flex: none;
+  border-bottom: 1px solid var(--line);
 }
 .clues-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; font-size: 13px; }
 .clues h2 { font-family: Fraunces, Georgia, serif; font-size: 19px; }
