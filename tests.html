@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Balash tests</title>
+  <style>body{font:14px/1.5 system-ui;margin:24px;background:#fff;color:#222} .ok{color:green} .fail{color:#c00;font-weight:600} table{border-collapse:collapse} td,th{padding:4px 10px;border-bottom:1px solid #ddd;text-align:right}</style>
+</head>
+<body>
+  <h1>Balash generator tests</h1>
+  <p id="summary">Running…</p>
+  <table id="results"><tr><th>size</th><th>level</th><th>puzzles</th><th>avg clues</th><th>avg givens</th><th>avg ms</th><th>result</th></tr></table>
+  <script type="module">
+    import { generate } from './js/generator.js';
+    import { solve, countSolutions, holds } from './js/logic.js';
+
+    const table = document.getElementById('results');
+    let failures = 0;
+    const PER = 25;
+    for (const size of [4, 5, 6, 7, 8]) {
+      for (const difficulty of ['easy', 'normal', 'hard']) {
+        let clueSum = 0, givenSum = 0, ms = 0, bad = [];
+        for (let s = 1; s <= PER; s++) {
+          const seed = size * 1000 + s;
+          const t0 = performance.now();
+          const p = generate({ seed, size, difficulty });
+          ms += performance.now() - t0;
+          const all = [...p.givens, ...p.clues];
+          const solCol = p.solution.map((row) => { const out = []; row.forEach((item, c) => out[item] = c); return out; });
+          if (!all.every((c) => holds(c, solCol))) bad.push(`#${seed}: a clue is false`);
+          const res = solve(all, size, size);
+          if (!res.solved) bad.push(`#${seed}: not solvable by logic`);
+          else if (!res.cand.every((m, k) => m === 1 << p.solution[Math.floor(k / size)][k % size])) bad.push(`#${seed}: solved to wrong answer`);
+          if (countSolutions(all, size, size) !== 1) bad.push(`#${seed}: not unique`);
+          const again = generate({ seed, size, difficulty });
+          if (JSON.stringify(again) !== JSON.stringify(p)) bad.push(`#${seed}: not deterministic`);
+          clueSum += p.clues.length; givenSum += p.givens.length;
+        }
+        failures += bad.length;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${size}</td><td>${difficulty}</td><td>${PER}</td><td>${(clueSum / PER).toFixed(1)}</td><td>${(givenSum / PER).toFixed(1)}</td><td>${(ms / PER).toFixed(1)}</td><td class="${bad.length ? 'fail' : 'ok'}">${bad.length ? bad.slice(0, 3).join('; ') : 'ok'}</td>`;
+        table.appendChild(tr);
+        await new Promise((r) => setTimeout(r));
+      }
+    }
+    const summary = document.getElementById('summary');
+    summary.textContent = failures ? `${failures} failures` : 'All checks passed.';
+    summary.className = failures ? 'fail' : 'ok';
+    window.__testResult = { failures };
+  </script>
+</body>
+</html>

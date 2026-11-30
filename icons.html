@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balash icons</title>
+  <style>
+    body { font: 13px/1.4 system-ui; margin: 16px; background: #f5f1ea; color: #222; }
+    h2 { font-size: 14px; margin: 14px 0 6px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .item { display: grid; justify-items: center; gap: 2px; width: 84px; }
+    .tile { border-radius: 10px; display: grid; place-items: center; }
+    .big { width: 64px; height: 64px; }
+    .small { width: 22px; height: 22px; border-radius: 5px; }
+    .tile svg { width: 88%; height: 88%; }
+    .pair { display: flex; gap: 4px; align-items: center; }
+    .dark { background: hsl(var(--h) 22% 30%); }
+    .light { background: hsl(var(--h) 62% 92%); }
+  </style>
+</head>
+<body>
+  <h1>Balash icon set</h1>
+  <div id="out"></div>
+  <script type="module">
+    import { THEMES } from './js/themes.js';
+    import { installSprite, iconSvg } from './js/icons.js';
+    installSprite();
+    let html = '';
+    for (const cat of THEMES.everyday.categories) {
+      html += `<h2>${cat.name}</h2><div class="row" style="--h:${cat.hue}">`;
+      for (const it of cat.items) {
+        html += `<div class="item"><div class="tile big light">${iconSvg(it.icon)}</div>
+          <div class="pair"><div class="tile small light">${iconSvg(it.icon)}</div><div class="tile small dark">${iconSvg(it.icon)}</div><div class="tile big dark" style="width:40px;height:40px">${iconSvg(it.icon)}</div></div>
+          <span>${it.n}</span></div>`;
+      }
+      html += '</div>';
+    }
+    document.getElementById('out').innerHTML = html;
+  </script>
+</body>
+</html>
