@@ -166,12 +166,20 @@ const jobs = {
     `<rect x="8" y="8" width="32" height="23" rx="2.5" fill="${DARK}"/><rect x="10.5" y="10.5" width="27" height="18" fill="#3fb6e8"/>` +
     `<path d="M15.5 15.5l-3 3 3 3M32.5 15.5l3 3-3 3M26 14l-4 9" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
     `<path d="M3 33h42l-3 6H6z" fill="#5f6878"/>`,
-  musician:
-    `<path d="M26 23L39 9" stroke="#6b3f22" stroke-width="4" stroke-linecap="round"/>` +
-    `<path d="M37 4.5l6.5 6.5-3.5 3.5-6.5-6.5z" fill="${DARK}"/>` +
-    circle(17, 32, 10.5, '#f08a24') + circle(24.5, 24.5, 7.5, '#f08a24') +
-    circle(20, 29, 3.2, '#6b3f22') +
-    `<path d="M10.5 35.5l5 5" stroke="#6b3f22" stroke-width="3" stroke-linecap="round"/>`,
+  carpenter: (() => {
+    // Hand saw: toothed steel blade tapering to the left, wooden D-handle on the right.
+    let teeth = '';
+    for (let x = 4; x < 30; x += 2.6) {
+      const y = 29.5 + (x - 4) * (3.5 / 26);
+      teeth += `L${(x + 1.3).toFixed(2)} ${(y + 2.6).toFixed(2)}L${(x + 2.6).toFixed(2)} ${(y + 0.35).toFixed(2)}`;
+    }
+    return `<g transform="rotate(-18 24 24)">` +
+      `<path d="M3 25.5L30 17V33L4 29.5${teeth}L30 33" fill="#c3cedc" stroke="#5f6f86" stroke-width="1.4" stroke-linejoin="round"/>` +
+      `<path d="M9 26.5L27 21" stroke="#eef2f7" stroke-width="1.5" stroke-linecap="round"/>` +
+      `<path fill-rule="evenodd" fill="#f08a24" d="M28 13h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H28zM33 20h4.5a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H33z"/>` +
+      circle(30.5, 18, 1.3, '#a85710') + circle(30.5, 32, 1.3, '#a85710') +
+      `</g>`;
+  })(),
 };
 
 // ---------- homes ----------

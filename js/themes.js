@@ -22,7 +22,7 @@ export const THEMES = {
       {
         name: 'Jobs', hue: 280,
         items: [it('jobs/doctor', 'Doctor'), it('jobs/mechanic', 'Mechanic'), it('jobs/artist', 'Artist'), it('jobs/teacher', 'Teacher'),
-                it('jobs/firefighter', 'Firefighter'), it('jobs/scientist', 'Scientist'), it('jobs/programmer', 'Programmer'), it('jobs/musician', 'Musician')],
+                it('jobs/firefighter', 'Firefighter'), it('jobs/scientist', 'Scientist'), it('jobs/programmer', 'Programmer'), it('jobs/carpenter', 'Carpenter')],
       },
       {
         name: 'Homes', hue: 140,
