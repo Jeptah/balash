@@ -140,7 +140,6 @@ const jobs = {
   mechanic:
     `<g transform="rotate(45 24 24)"><rect x="20.5" y="14" width="7" height="16" fill="#9db4d4"/>` +
     `<path d="M20.5 3.25A8.5 8.5 0 1 0 27.5 3.25V10H20.5Z" fill="#9db4d4"/>` +
-    `<path d="M22.3 6.5v9" stroke="#e4ecf7" stroke-width="1.6" stroke-linecap="round"/>` +
     `<rect x="19.5" y="26" width="9" height="18" rx="4.5" fill="#f4b400"/>` +
     `<path d="M21.5 31h5M21.5 35h5M21.5 39h5" stroke="#c98f00" stroke-width="1.6" stroke-linecap="round"/></g>`,
   artist:
