@@ -104,11 +104,24 @@ const vehicles = {
     `<path d="M12 32L20 17.5L25 32ZM20 17.5H32L25 32M32 17.5L36 32" stroke="#2e9d5a" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>` +
     `<path d="M20 17.5l-1-4M15.5 13h6M32 17.5l-1.5-6h5" stroke="${DARK}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
   motorbike:
-    `<path d="M33 14l4 12" stroke="${DARK}" stroke-width="3" stroke-linecap="round"/><path d="M31 13h6" stroke="${DARK}" stroke-width="3" stroke-linecap="round"/>` +
-    `<path d="M7 28c1.5-5 5-8 10-8h11l5 5h3l2-2 3 2-2 6H28l-4 4H13z" fill="#7b4bd1"/>` +
-    `<path d="M14 20h12l-1.5-4h-9z" fill="${DARK}"/>` +
-    `<path d="M33 21h6" stroke="#f4c430" stroke-width="3" stroke-linecap="round"/>` +
-    wheel(12, 34, 6.5) + wheel(37, 34, 6.5),
+    // swingarm, front fork, handlebar
+    `<path d="M11 35l10-6" stroke="${DARK}" stroke-width="3" stroke-linecap="round"/>` +
+    `<path d="M38 35L32.5 15" stroke="#8a93a3" stroke-width="3" stroke-linecap="round"/>` +
+    `<path d="M29.5 13.5l4.5 1.2 2.5-2.2" stroke="${DARK}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    // engine + exhaust
+    `<rect x="18" y="25" width="10" height="8" rx="1.5" fill="#5f6878"/>` +
+    `<path d="M19.5 28h7M19.5 30.5h7" stroke="#8a93a3" stroke-width="1.2"/>` +
+    `<path d="M21 33.5H8" stroke="#a8b0bd" stroke-width="2.4" stroke-linecap="round"/>` +
+    // rear fender + side panel + seat + tank
+    `<path d="M3.5 31a8.5 8.5 0 0 1 13-6" stroke="#7b4bd1" stroke-width="3.4" fill="none" stroke-linecap="round"/>` +
+    `<path d="M7 24h12v6h-5.5z" fill="#7b4bd1"/>` +
+    `<path d="M5.5 20.5h12.5l1 3.5H8a2.5 2.5 0 0 1-2.5-3.5z" fill="${DARK}"/>` +
+    `<path d="M15.5 22c0-4.5 4-7.5 9-7.5h5c2.6 0 3.9 2 3.1 4.4L31 25.5H18c-1.5 0-2.5-1.2-2.5-2.8z" fill="#7b4bd1"/>` +
+    `<path d="M19.5 18.5c1.8-1.2 3.8-1.8 6-1.8" stroke="#b08cf0" stroke-width="1.8" fill="none" stroke-linecap="round"/>` +
+    // front fender + headlight
+    `<path d="M32.5 29.5a7.5 7.5 0 0 1 10-1" stroke="#7b4bd1" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+    circle(36, 19.5, 2.8, '#f4c430') +
+    wheel(11, 35, 7) + wheel(38, 35, 7),
   truck:
     `<rect x="2" y="9" width="28" height="24" rx="2" fill="#2f7de0"/>` +
     `<path d="M31 16h7.5l6 8v9H31z" fill="#1f5fb8"/><path d="M33 18.5h4.5l3.8 5.5H33z" fill="${GLASS}"/>` +
