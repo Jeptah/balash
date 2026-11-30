@@ -168,16 +168,21 @@ const jobs = {
     `<path d="M3 33h42l-3 6H6z" fill="#5f6878"/>`,
   carpenter: (() => {
     // Hand saw: toothed steel blade tapering to the left, wooden D-handle on the right.
+    // Drawn horizontally (long blade, slight taper, compact handle), then laid corner to corner.
+    const x0 = -2, x1 = 35;              // blade tip .. heel
+    const top = 18, bTip = 26.5, bHeel = 30; // blade top edge, bottom edge at tip/heel
     let teeth = '';
-    for (let x = 4; x < 30; x += 2.6) {
-      const y = 29.5 + (x - 4) * (3.5 / 26);
-      teeth += `L${(x + 1.3).toFixed(2)} ${(y + 2.6).toFixed(2)}L${(x + 2.6).toFixed(2)} ${(y + 0.35).toFixed(2)}`;
+    for (let x = x0; x < x1 - 0.5; x += 2.47) {
+      const y = bTip + (x - x0) * ((bHeel - bTip) / (x1 - x0));
+      teeth += `L${(x + 1.23).toFixed(2)} ${(y + 2).toFixed(2)}L${(x + 2.47).toFixed(2)} ${(y + 0.17).toFixed(2)}`;
     }
-    return `<g transform="rotate(-18 24 24)">` +
-      `<path d="M3 25.5L30 17V33L4 29.5${teeth}L30 33" fill="#c3cedc" stroke="#5f6f86" stroke-width="1.4" stroke-linejoin="round"/>` +
-      `<path d="M9 26.5L27 21" stroke="#eef2f7" stroke-width="1.5" stroke-linecap="round"/>` +
-      `<path fill-rule="evenodd" fill="#f08a24" d="M28 13h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H28zM33 20h4.5a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H33z"/>` +
-      circle(30.5, 18, 1.3, '#a85710') + circle(30.5, 32, 1.3, '#a85710') +
+    return `<g transform="rotate(-42 24 24)">` +
+      `<path d="M${x0} ${bTip}V${top + 1.5}Q${x0} ${top} ${x0 + 1.5} ${top}H${x1}V${bHeel}L${x0} ${bTip}z" fill="#c3cedc"/>` +
+      `<path d="M${x0} ${bTip}${teeth}L${x1} ${bHeel}" fill="#c3cedc" stroke="#5f6f86" stroke-width="1.2" stroke-linejoin="round"/>` +
+      `<path d="M${x0} ${bTip}V${top + 1.5}Q${x0} ${top} ${x0 + 1.5} ${top}H${x1}" fill="none" stroke="#5f6f86" stroke-width="1.4" stroke-linejoin="round"/>` +
+      `<path d="M${x0 + 4} ${top + 3}H${x1 - 4}" stroke="#eef2f7" stroke-width="1.5" stroke-linecap="round"/>` +
+      `<path fill-rule="evenodd" fill="#f08a24" d="M33.5 15.5h8a5.5 5.5 0 0 1 5.5 5.5v8a5.5 5.5 0 0 1-5.5 5.5h-8zM37 20.5h3.8a1.2 1.2 0 0 1 1.2 1.2v6.6a1.2 1.2 0 0 1-1.2 1.2H37z"/>` +
+      circle(35.2, 19, 1.1, '#a85710') + circle(35.2, 31, 1.1, '#a85710') +
       `</g>`;
   })(),
 };
