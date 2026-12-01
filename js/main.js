@@ -435,6 +435,28 @@ els.shareBtn.addEventListener('click', async () => {
     say(location.href);
   }
 });
+// ---------- light / dark ----------
+const themeBtn = $('themeBtn');
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+function applyColorMode(mode) {
+  document.documentElement.setAttribute('data-theme', mode);
+  const label = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  themeBtn.title = label;
+  themeBtn.setAttribute('aria-label', label);
+}
+applyColorMode(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyColorMode(next);
+  try { localStorage.setItem('balash:colorMode', next); } catch {}
+});
+// Follow the system setting until the player picks a mode themselves.
+darkQuery.addEventListener('change', (e) => {
+  let saved = null;
+  try { saved = localStorage.getItem('balash:colorMode'); } catch {}
+  if (!saved) applyColorMode(e.matches ? 'dark' : 'light');
+});
+
 document.querySelectorAll('dialog').forEach((d) => {
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
